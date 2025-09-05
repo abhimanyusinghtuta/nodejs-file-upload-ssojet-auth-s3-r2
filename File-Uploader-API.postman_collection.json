@@ -1,0 +1,149 @@
+{
+  "info": {
+    "name": "File Uploader API",
+    "description": "Config-based file uploader supporting AWS S3 and Cloudflare R2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Providers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/providers",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "providers"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Upload File (Default Provider)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "sample-test-file.txt"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/upload",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "upload"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Upload File (Cloudflare R2)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "sample-test-file.txt"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/upload?provider=cloudflare-r2",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "upload"],
+          "query": [
+            {
+              "key": "provider",
+              "value": "cloudflare-r2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Upload File (AWS S3)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "sample-test-file.txt"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/upload?provider=aws-s3",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "upload"],
+          "query": [
+            {
+              "key": "provider",
+              "value": "aws-s3"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Validate Cloudflare R2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/providers/cloudflare-r2/validate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "providers", "cloudflare-r2", "validate"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Validate AWS S3",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/providers/aws-s3/validate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "providers", "aws-s3", "validate"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
